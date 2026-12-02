@@ -1,0 +1,966 @@
+<!-- ... existing code ... -->
+    /* iOS Frosted Glass Surfaces */
+    .ios-glass {
+      background: rgba(8, 38, 22, 0.58);
+      backdrop-filter: blur(26px) saturate(175%);
+      -webkit-backdrop-filter: blur(26px) saturate(175%);
+      border: 1.5px solid rgba(187, 247, 208, 0.25);
+      box-shadow:
+        0 26px 64px -16px rgba(1, 16, 8, 0.78),
+        inset 0 1px 1px rgba(255, 255, 255, 0.22);
+    }
+
+    /* Bigger Highlighted Box Styling */
+    .highlighted-box {
+      position: relative;
+      background: linear-gradient(155deg, rgba(11, 52, 30, 0.72) 0%, rgba(6, 31, 18, 0.78) 100%);
+      border: 1.5px solid rgba(134, 239, 172, 0.34);
+      box-shadow:
+        0 22px 50px -14px rgba(1, 16, 8, 0.75),
+        0 0 24px -6px rgba(74, 222, 128, 0.2),
+        inset 0 1px 1px rgba(255, 255, 255, 0.22);
+    }
+
+    .highlighted-box::before {
+      content: "";
+      position: absolute;
+      inset-inline: 18px;
+      top: 0;
+      height: 1.5px;
+      background: linear-gradient(90deg, transparent, rgba(134, 239, 172, 0.75), transparent);
+      border-radius: 999px;
+      pointer-events: none;
+    }
+
+    .ios-card-hover {
+      transition: transform 0.44s var(--ios-spring), background 0.35s ease, border-color 0.35s ease, box-shadow 0.4s var(--ios-spring);
+    }
+
+    .ios-card-hover:hover {
+      transform: translateY(-4px) scale(1.015);
+      background: linear-gradient(155deg, rgba(16, 72, 42, 0.82) 0%, rgba(8, 40, 23, 0.86) 100%);
+      border-color: rgba(134, 239, 172, 0.58);
+      box-shadow:
+        0 28px 60px -14px rgba(1, 16, 8, 0.82),
+        0 0 32px -4px rgba(74, 222, 128, 0.35),
+        inset 0 1px 1px rgba(255, 255, 255, 0.3);
+    }
+
+    .ios-card-hover:active {
+      transform: scale(0.985);
+    }
+
+    /* Active Highlight State for Overview Cards */
+    .mode-active-card {
+      border-color: rgba(74, 222, 128, 0.92) !important;
+      background: linear-gradient(160deg, rgba(20, 88, 51, 0.88) 0%, rgba(8, 43, 25, 0.92) 100%) !important;
+      box-shadow:
+        0 26px 58px -12px rgba(1, 16, 8, 0.85),
+        0 0 0 2px rgba(74, 222, 128, 0.35),
+        0 0 38px rgba(74, 222, 128, 0.34) !important;
+      transform: translateY(-4px) scale(1.015);
+    }
+<!-- ... existing code ... -->
+  <!-- =========================================================
+       VIEW 1: CENTERED WELCOME SCREEN
+  ========================================================== -->
+  <main id="welcome-screen" class="screen-layer screen-visible z-20 flex items-center justify-center px-4 sm:px-6">
+    <div class="w-full max-w-2xl text-center float-center">
+      <div class="ios-glass highlighted-box rounded-[40px] p-9 sm:p-14 relative overflow-hidden">
+        <!-- Top Specular Highlight -->
+        <div class="absolute inset-x-14 top-0 h-[1.5px] bg-gradient-to-r from-transparent via-emerald-300/75 to-transparent"></div>
+
+        <!-- Badge -->
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-emerald-400/15 border border-emerald-300/35 text-emerald-200 text-[11px] font-extrabold tracking-[0.2em] uppercase mb-6">
+          <i data-lucide="leaf" class="w-3.5 h-3.5 text-emerald-300"></i>
+          <span>Welcome</span>
+        </div>
+
+        <!-- Greeting & Bold Prominent Name -->
+        <p class="text-emerald-200/85 text-sm sm:text-base font-medium mb-1.5">
+          Hello, I’m
+        </p>
+        <h1 class="text-4xl sm:text-6xl font-black tracking-tight leading-[1.08] mb-5">
+          <span class="text-gradient-name">MD. Yeamin Opu</span>
+        </h1>
+
+        <!-- Role Badges -->
+        <div class="flex flex-wrap items-center justify-center gap-2.5 mb-5">
+          <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-emerald-400/15 border border-emerald-300/35 text-emerald-100 text-xs sm:text-sm font-bold">
+            <i data-lucide="graduation-cap" class="w-4 h-4 text-emerald-300"></i>
+            <span>Student</span>
+          </span>
+          <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-lime-400/15 border border-lime-300/35 text-lime-100 text-xs sm:text-sm font-bold">
+            <i data-lucide="pen-tool" class="w-4 h-4 text-lime-300"></i>
+            <span>Anime Artist</span>
+          </span>
+          <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-teal-400/15 border border-teal-300/35 text-teal-100 text-xs sm:text-sm font-bold">
+            <i data-lucide="gamepad-2" class="w-4 h-4 text-teal-300"></i>
+            <span>Gamer</span>
+          </span>
+        </div>
+
+        <p class="text-emerald-50/85 text-sm sm:text-base leading-relaxed max-w-lg mx-auto mb-9">
+          Working as a student, loving to draw anime, and enjoying gaming as my favorite hobby.
+        </p>
+
+        <!-- Centered "Explore me" CTA Button -->
+        <div class="flex justify-center">
+          <button
+            id="explore-me-btn"
+            onclick="openDashboard()"
+            class="explore-glow inline-flex items-center gap-3 px-10 py-4 rounded-full bg-gradient-to-r from-emerald-400 via-green-400 to-lime-300 text-emerald-950 font-extrabold text-base sm:text-lg tracking-tight shadow-xl hover:brightness-105 active:scale-95 transition-all duration-300 cursor-pointer group"
+          >
+            <span>Explore me</span>
+            <span class="w-7 h-7 rounded-full bg-emerald-950/15 flex items-center justify-center transition-transform duration-300 group-hover:translate-x-1">
+              <i data-lucide="arrow-right" class="w-4 h-4 text-emerald-950"></i>
+            </span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- =========================================================
+       VIEW 2: CENTERED DASHBOARD SCREEN
+  ========================================================== -->
+  <section id="dashboard-screen" class="screen-layer screen-hidden-down z-20 flex flex-col items-center justify-center pt-16 pb-24 sm:pb-28 px-4 sm:px-6 overflow-y-auto no-scrollbar">
+    <div class="w-full max-w-4xl my-auto flex flex-col gap-4">
+
+      <!-- Centered Header Card -->
+      <div class="ios-glass highlighted-box rounded-[30px] px-6 py-4 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3.5">
+          <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-emerald-400 to-green-700 p-[1.5px] shrink-0 shadow-lg shadow-emerald-500/20">
+            <div class="w-full h-full rounded-[14px] bg-emerald-950 flex items-center justify-center font-black text-base text-emerald-300">
+              YO
+            </div>
+          </div>
+          <div>
+            <h2 class="text-lg sm:text-xl font-black text-white tracking-tight">MD. Yeamin Opu</h2>
+            <p class="text-xs text-emerald-200/80 font-medium">Student • Love to Draw Anime • Gaming Hobby</p>
+          </div>
+        </div>
+
+        <button
+          onclick="cycleVibe()"
+          class="px-4 py-2 rounded-full bg-emerald-400/15 hover:bg-emerald-400/25 border border-emerald-300/35 text-xs font-bold text-emerald-100 flex items-center gap-2 transition active:scale-95"
+        >
+          <span id="vibe-icon">🌿</span>
+          <span id="vibe-label">Emerald Flow</span>
+        </button>
+      </div>
+
+      <!-- TAB 1: OVERVIEW -->
+      <div id="panel-overview" class="dash-panel tab-spring flex flex-col gap-4">
+        <!-- Live Mood/Vibe Selector Banner -->
+        <div class="highlighted-box rounded-[28px] p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3.5">
+          <div class="flex items-start sm:items-center gap-3">
+            <div class="w-10 h-10 rounded-2xl bg-emerald-400/20 border border-emerald-300/40 flex items-center justify-center text-emerald-300 shrink-0">
+              <i data-lucide="activity" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <p class="text-[11px] font-extrabold uppercase tracking-wider text-emerald-300">Live Mode Banner</p>
+              <p id="overview-banner-text" class="text-xs sm:text-sm font-bold text-white mt-0.5">
+                Study Mode Active — Focused learning, clean notes, and steady progress for MD. Yeamin Opu.
+              </p>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-1.5 bg-emerald-950/65 p-1 rounded-2xl border border-emerald-300/20 shrink-0">
+            <button
+              id="pill-study"
+              onclick="setOverviewMode('study')"
+              class="mode-pill px-3 py-1.5 rounded-xl text-xs font-extrabold bg-emerald-400 text-emerald-950 transition-all active:scale-95"
+            >
+              Study Mode
+            </button>
+            <button
+              id="pill-sketch"
+              onclick="setOverviewMode('sketch')"
+              class="mode-pill px-3 py-1.5 rounded-xl text-xs font-bold text-emerald-100 hover:text-white transition-all active:scale-95"
+            >
+              Sketch Flow
+            </button>
+            <button
+              id="pill-game"
+              onclick="setOverviewMode('game')"
+              class="mode-pill px-3 py-1.5 rounded-xl text-xs font-bold text-emerald-100 hover:text-white transition-all active:scale-95"
+            >
+              Game Night
+            </button>
+          </div>
+        </div>
+
+        <!-- Bigger Highlighted Bento Boxes with Quick Stat Counters -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div id="overview-card-study" class="highlighted-box ios-card-hover mode-active-card rounded-[30px] p-6 flex flex-col justify-between min-h-[225px]">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <div class="w-11 h-11 rounded-2xl bg-emerald-400/20 border border-emerald-300/40 flex items-center justify-center text-emerald-300">
+                  <i data-lucide="graduation-cap" class="w-5 h-5"></i>
+                </div>
+                <span id="stat-tasks-counter" class="px-2.5 py-1 rounded-full bg-emerald-400/15 border border-emerald-300/30 text-[11px] font-extrabold text-emerald-200">
+                  1/3 Tasks Done
+                </span>
+              </div>
+              <h3 class="text-lg font-extrabold text-white mb-1.5">Worked as Student</h3>
+              <p class="text-xs sm:text-sm text-emerald-50/85 leading-relaxed">
+                Dedicated student building strong study habits, structured notes, and daily focus.
+              </p>
+            </div>
+            <button onclick="selectTab('student')" class="mt-5 pt-3 border-t border-white/10 text-left text-xs font-extrabold text-emerald-300 hover:text-emerald-200 flex items-center justify-between">
+              <span>Open Study Hub</span>
+              <span>→</span>
+            </button>
+          </div>
+
+          <div id="overview-card-sketch" class="highlighted-box ios-card-hover rounded-[30px] p-6 flex flex-col justify-between min-h-[225px]">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <div class="w-11 h-11 rounded-2xl bg-lime-400/20 border border-lime-300/40 flex items-center justify-center text-lime-300">
+                  <i data-lucide="pen-tool" class="w-5 h-5"></i>
+                </div>
+                <span id="stat-strokes-counter" class="px-2.5 py-1 rounded-full bg-lime-400/15 border border-lime-300/30 text-[11px] font-extrabold text-lime-200">
+                  0 Strokes Drawn
+                </span>
+              </div>
+              <h3 class="text-lg font-extrabold text-white mb-1.5">Love to Draw Anime</h3>
+              <p class="text-xs sm:text-sm text-emerald-50/85 leading-relaxed">
+                Expressive anime characters, crisp lineart, and creative sketches crafted with passion.
+              </p>
+            </div>
+            <button onclick="selectTab('anime')" class="mt-5 pt-3 border-t border-white/10 text-left text-xs font-extrabold text-lime-300 hover:text-lime-200 flex items-center justify-between">
+              <span>Open Sketchpad</span>
+              <span>→</span>
+            </button>
+          </div>
+
+          <div id="overview-card-game" class="highlighted-box ios-card-hover rounded-[30px] p-6 flex flex-col justify-between min-h-[225px]">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <div class="w-11 h-11 rounded-2xl bg-teal-400/20 border border-teal-300/40 flex items-center justify-center text-teal-300">
+                  <i data-lucide="gamepad-2" class="w-5 h-5"></i>
+                </div>
+                <span id="stat-logs-counter" class="px-2.5 py-1 rounded-full bg-teal-400/15 border border-teal-300/30 text-[11px] font-extrabold text-teal-200">
+                  1 Session Logged
+                </span>
+              </div>
+              <h3 class="text-lg font-extrabold text-white mb-1.5">Gaming Hobby</h3>
+              <p class="text-xs sm:text-sm text-emerald-50/85 leading-relaxed">
+                Immersive adventures, strategy, and competitive fun to unwind and recharge.
+              </p>
+            </div>
+            <button onclick="selectTab('gaming')" class="mt-5 pt-3 border-t border-white/10 text-left text-xs font-extrabold text-teal-300 hover:text-teal-200 flex items-center justify-between">
+              <span>Open Gaming Log</span>
+              <span>→</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 2: STUDENT (BIGGER HIGHLIGHTED CARDS + FOCUS TIMER + TASK CHECKLIST) -->
+      <div id="panel-student" class="dash-panel hidden tab-spring grid grid-cols-1 lg:grid-cols-2 gap-4">
+        <!-- Focus Timer Card with Visual Progress Ring & Bar -->
+        <div class="highlighted-box ios-card-hover rounded-[30px] p-6 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <span class="inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-emerald-300">
+                <i data-lucide="timer" class="w-4 h-4"></i>
+                <span>25-Min Focus Timer</span>
+              </span>
+              <span id="timer-state" class="px-2.5 py-0.5 rounded-full bg-emerald-400/15 border border-emerald-300/30 text-[11px] font-bold text-emerald-200">
+                Ready
+              </span>
+            </div>
+
+            <div class="flex items-center justify-between gap-4 my-3">
+              <div>
+                <div id="timer-readout" class="text-4xl sm:text-5xl font-black text-white font-mono tracking-tight">
+                  25:00
+                </div>
+                <p id="timer-progress-label" class="text-xs text-emerald-200/80 mt-1 font-medium">
+                  100% focus remaining
+                </p>
+              </div>
+
+              <!-- SVG Progress Ring -->
+              <div class="relative w-20 h-20 shrink-0 flex items-center justify-center">
+                <svg class="w-20 h-20 -rotate-90" viewBox="0 0 80 80">
+                  <circle cx="40" cy="40" r="34" stroke="rgba(187,247,208,0.16)" stroke-width="6" fill="none" />
+                  <circle
+                    id="timer-ring"
+                    cx="40"
+                    cy="40"
+                    r="34"
+                    stroke="#4ade80"
+                    stroke-width="6"
+                    stroke-linecap="round"
+                    fill="none"
+                    stroke-dasharray="213.63"
+                    stroke-dashoffset="0"
+                    style="transition: stroke-dashoffset 0.45s ease;"
+                  />
+                </svg>
+                <span id="timer-percent-text" class="absolute text-xs font-black text-emerald-200">100%</span>
+              </div>
+            </div>
+
+            <!-- Progress Bar -->
+            <div class="w-full h-2.5 rounded-full bg-emerald-950/80 border border-emerald-300/20 overflow-hidden mb-5">
+              <div id="timer-bar" class="h-full w-full rounded-full bg-gradient-to-r from-emerald-400 via-green-400 to-lime-300 transition-all duration-500"></div>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-2.5">
+            <button id="timer-start-btn" onclick="toggleTimer()" class="flex-1 py-3 px-4 rounded-full bg-gradient-to-r from-emerald-400 to-lime-300 text-emerald-950 font-extrabold text-xs sm:text-sm hover:brightness-105 active:scale-95 transition">
+              Start Focus
+            </button>
+            <button onclick="resetTimer()" class="py-3 px-4 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 text-xs sm:text-sm font-bold text-emerald-100 active:scale-95 transition">
+              Reset
+            </button>
+          </div>
+        </div>
+
+        <!-- Study Task Checklist Card -->
+        <div class="highlighted-box ios-card-hover rounded-[30px] p-6 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <span class="inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-lime-300">
+                <i data-lucide="check-square" class="w-4 h-4"></i>
+                <span>Study Task Checklist</span>
+              </span>
+              <span id="task-counter-badge" class="text-xs font-bold text-emerald-200/85">1 / 3 done</span>
+            </div>
+
+            <!-- Add Task Form -->
+            <div class="flex items-center gap-2 mb-3.5">
+              <input
+                id="task-input"
+                type="text"
+                placeholder="Add a study task..."
+                onkeydown="if(event.key==='Enter') addStudyTask()"
+                class="flex-1 px-3.5 py-2.5 rounded-2xl bg-emerald-950/75 border border-emerald-300/25 text-xs sm:text-sm text-white placeholder-emerald-200/45 focus:outline-none focus:border-emerald-400 transition"
+              />
+              <button
+                onclick="addStudyTask()"
+                class="px-4 py-2.5 rounded-2xl bg-emerald-400 text-emerald-950 font-extrabold text-xs sm:text-sm hover:brightness-105 active:scale-95 transition shrink-0"
+              >
+                Add
+              </button>
+            </div>
+
+            <!-- Task List -->
+            <ul id="study-task-list" class="space-y-2 max-h-44 overflow-y-auto no-scrollbar pr-0.5"></ul>
+          </div>
+
+          <div class="mt-4 pt-3 border-t border-white/10 flex items-center justify-between text-xs text-emerald-200/80">
+            <span>Role: Student</span>
+            <span class="font-bold text-emerald-300">MD. Yeamin Opu</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 3: ANIME ART (BIGGER HIGHLIGHTED SHOWCASE + UPGRADED SKETCHPAD) -->
+      <div id="panel-anime" class="dash-panel hidden tab-spring flex flex-col gap-4">
+        <!-- Highlighted Anime Art Showcase Header Box -->
+        <div class="highlighted-box rounded-[28px] p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="flex items-center gap-3.5">
+            <div class="w-11 h-11 rounded-2xl bg-lime-400/20 border border-lime-300/40 flex items-center justify-center text-lime-300 shrink-0">
+              <i data-lucide="sparkles" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <h3 class="text-base sm:text-lg font-extrabold text-white">Anime Art Showcase &amp; Sketchpad</h3>
+              <p class="text-xs text-emerald-100/80">
+                I love to draw anime — pick a color, brush size, or eraser and save your creation as PNG.
+              </p>
+            </div>
+          </div>
+          <button
+            onclick="saveSketchPNG()"
+            class="px-4 py-2 rounded-full bg-gradient-to-r from-emerald-400 to-lime-300 text-emerald-950 font-extrabold text-xs flex items-center gap-1.5 hover:brightness-105 active:scale-95 transition shrink-0 self-start sm:self-auto"
+          >
+            <i data-lucide="download" class="w-3.5 h-3.5"></i>
+            <span>Save PNG</span>
+          </button>
+        </div>
+
+        <!-- Bigger Highlighted Sketchpad Box -->
+        <div class="highlighted-box rounded-[30px] p-5 sm:p-6 flex flex-col gap-3.5">
+          <!-- Tools Toolbar -->
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <!-- Color Swatches -->
+            <div class="flex items-center gap-2">
+              <button onclick="setPenColor('#4ade80', this)" class="swatch-btn w-6 h-6 rounded-full bg-emerald-400 ring-2 ring-white scale-110 transition" title="Emerald"></button>
+              <button onclick="setPenColor('#bef264', this)" class="swatch-btn w-6 h-6 rounded-full bg-lime-300 border border-white/60 hover:scale-110 transition" title="Lime"></button>
+              <button onclick="setPenColor('#ffffff', this)" class="swatch-btn w-6 h-6 rounded-full bg-white border border-white/60 hover:scale-110 transition" title="White"></button>
+              <button onclick="setPenColor('#34d399', this)" class="swatch-btn w-6 h-6 rounded-full bg-teal-300 border border-white/60 hover:scale-110 transition" title="Mint"></button>
+            </div>
+
+            <!-- Brush Size Toggle (Fine, Medium, Bold) -->
+            <div class="flex items-center gap-1 bg-emerald-950/70 p-1 rounded-xl border border-emerald-300/20">
+              <button data-size="2" onclick="setBrushSize(2, this)" class="size-btn px-2.5 py-1 rounded-lg text-[11px] font-bold text-emerald-200 hover:text-white transition">Fine</button>
+              <button data-size="4" onclick="setBrushSize(4, this)" class="size-btn px-2.5 py-1 rounded-lg text-[11px] font-extrabold bg-emerald-400 text-emerald-950 transition">Medium</button>
+              <button data-size="8" onclick="setBrushSize(8, this)" class="size-btn px-2.5 py-1 rounded-lg text-[11px] font-bold text-emerald-200 hover:text-white transition">Bold</button>
+            </div>
+
+            <!-- Eraser, Undo, Clear -->
+            <div class="flex items-center gap-1.5">
+              <button id="eraser-btn" onclick="toggleEraser()" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-xs font-bold text-emerald-100 flex items-center gap-1 transition active:scale-95">
+                <i data-lucide="eraser" class="w-3.5 h-3.5"></i>
+                <span>Eraser</span>
+              </button>
+              <button onclick="undoSketch()" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-xs font-bold text-emerald-100 flex items-center gap-1 transition active:scale-95">
+                <i data-lucide="undo-2" class="w-3.5 h-3.5"></i>
+                <span>Undo</span>
+              </button>
+              <button onclick="clearPad()" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-xs font-bold text-emerald-100 transition active:scale-95">
+                Clear
+              </button>
+            </div>
+          </div>
+
+          <!-- Canvas Area -->
+          <div class="relative w-full h-56 sm:h-64 rounded-2xl bg-emerald-950/80 border border-emerald-300/25 overflow-hidden cursor-crosshair">
+            <canvas id="pad-canvas" class="w-full h-full block touch-none"></canvas>
+            <div id="pad-placeholder" class="absolute inset-0 flex items-center justify-center pointer-events-none text-xs sm:text-sm text-emerald-200/50 font-medium">
+              Draw an anime sketch, character pose, or eye study here ✨
+            </div>
+          </div>
+          <p id="sketch-feedback" class="text-[11px] text-emerald-300/85 font-semibold min-h-[16px]"></p>
+        </div>
+      </div>
+
+      <!-- TAB 4: GAMING (BIGGER HIGHLIGHTED CARDS + GAME SESSION & MOOD LOGGER) -->
+      <div id="panel-gaming" class="dash-panel hidden tab-spring grid grid-cols-1 lg:grid-cols-2 gap-4">
+        <!-- Highlighted Gaming Hobby & Mood Card -->
+        <div class="highlighted-box ios-card-hover rounded-[30px] p-6 flex flex-col justify-between">
+          <div>
+            <div class="w-12 h-12 rounded-2xl bg-emerald-400/20 border border-emerald-300/40 flex items-center justify-center text-emerald-300 mb-4">
+              <i data-lucide="swords" class="w-6 h-6"></i>
+            </div>
+            <h3 class="text-xl font-extrabold text-white mb-1.5">Gaming is My Hobby</h3>
+            <p class="text-xs sm:text-sm text-emerald-50/85 leading-relaxed mb-4">
+              Gaming is my favorite way to unwind, explore exciting worlds, and enjoy sharp focus after studying or sketching anime.
+            </p>
+          </div>
+
+          <button onclick="cycleGameMood()" class="w-full py-3 px-4 rounded-2xl bg-emerald-950/75 hover:bg-emerald-900/75 border border-emerald-300/30 flex items-center justify-between text-xs font-bold transition active:scale-95">
+            <span class="text-emerald-200/80">Player Status</span>
+            <span id="game-mood-text" class="text-emerald-300 flex items-center gap-1.5">
+              <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span> Ready to Play
+            </span>
+          </button>
+        </div>
+
+        <!-- Interactive Game Session & Mood Logger -->
+        <div class="highlighted-box ios-card-hover rounded-[30px] p-6 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <span class="inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-teal-300">
+                <i data-lucide="trophy" class="w-4 h-4"></i>
+                <span>Game Session Logger</span>
+              </span>
+              <span id="session-count-badge" class="text-xs font-bold text-emerald-200/85">1 logged</span>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2 mb-2.5">
+              <select
+                id="game-genre-select"
+                class="px-3 py-2 rounded-2xl bg-emerald-950/80 border border-emerald-300/25 text-xs font-bold text-emerald-100 focus:outline-none focus:border-emerald-400"
+              >
+                <option value="Action RPG">Action RPG</option>
+                <option value="MOBA / Esports">MOBA / Esports</option>
+                <option value="Story Adventure">Story Adventure</option>
+                <option value="Co-op Chill">Co-op Chill</option>
+              </select>
+
+              <select
+                id="game-vibe-select"
+                class="px-3 py-2 rounded-2xl bg-emerald-950/80 border border-emerald-300/25 text-xs font-bold text-emerald-100 focus:outline-none focus:border-emerald-400"
+              >
+                <option value="Hyped">Hyped ⚡</option>
+                <option value="Focused">Focused 🎯</option>
+                <option value="Relaxed">Relaxed 🌿</option>
+              </select>
+            </div>
+
+            <div class="flex items-center gap-2 mb-3">
+              <input
+                id="game-note-input"
+                type="text"
+                placeholder="Quick session note..."
+                onkeydown="if(event.key==='Enter') addGameSession()"
+                class="flex-1 px-3.5 py-2 rounded-2xl bg-emerald-950/80 border border-emerald-300/25 text-xs text-white placeholder-emerald-200/45 focus:outline-none focus:border-emerald-400"
+              />
+              <button
+                onclick="addGameSession()"
+                class="px-3.5 py-2 rounded-2xl bg-emerald-400 text-emerald-950 font-extrabold text-xs hover:brightness-105 active:scale-95 transition shrink-0"
+              >
+                Log
+              </button>
+            </div>
+
+            <div id="game-session-list" class="space-y-2 max-h-32 overflow-y-auto no-scrollbar pr-0.5"></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+<!-- ... existing code ... -->
+    function selectTab(tabKey) {
+      activeNav = tabKey;
+      moveDockPill(tabKey);
+      syncOverviewStats();
+
+      document.querySelectorAll('.dash-panel').forEach((panel) => {
+        panel.classList.add('hidden');
+        panel.classList.remove('tab-spring');
+      });
+
+      const currentPanel = document.getElementById(`panel-${tabKey}`);
+      if (currentPanel) {
+        currentPanel.classList.remove('hidden');
+        void currentPanel.offsetWidth;
+        currentPanel.classList.add('tab-spring');
+      }
+
+      if (tabKey === 'anime') {
+        setTimeout(() => {
+          resizePad(true);
+        }, 50);
+      }
+    }
+
+    /* ---------------------------------------------------------
+       1B. OVERVIEW VIBE/MODE SELECTOR & LIVE STATS
+    --------------------------------------------------------- */
+    const overviewModes = {
+      study: {
+        cardId: 'overview-card-study',
+        pillId: 'pill-study',
+        banner: 'Study Mode Active — Focused learning, clean notes, and steady progress for MD. Yeamin Opu.'
+      },
+      sketch: {
+        cardId: 'overview-card-sketch',
+        pillId: 'pill-sketch',
+        banner: 'Sketch Flow Active — Expressive anime drawing, linework practice, and creative energy.'
+      },
+      game: {
+        cardId: 'overview-card-game',
+        pillId: 'pill-game',
+        banner: 'Game Night Active — Immersive matches, fun sessions, and relaxing hobby time.'
+      }
+    };
+
+    function setOverviewMode(modeKey) {
+      const cfg = overviewModes[modeKey];
+      if (!cfg) return;
+
+      document.getElementById('overview-banner-text').textContent = cfg.banner;
+
+      ['study', 'sketch', 'game'].forEach((k) => {
+        const card = document.getElementById(overviewModes[k].cardId);
+        const pill = document.getElementById(overviewModes[k].pillId);
+        if (k === modeKey) {
+          card.classList.add('mode-active-card');
+          pill.className = 'mode-pill px-3 py-1.5 rounded-xl text-xs font-extrabold bg-emerald-400 text-emerald-950 transition-all active:scale-95';
+        } else {
+          card.classList.remove('mode-active-card');
+          pill.className = 'mode-pill px-3 py-1.5 rounded-xl text-xs font-bold text-emerald-100 hover:text-white transition-all active:scale-95';
+        }
+      });
+    }
+
+    /* ---------------------------------------------------------
+       2. INTERACTIVE CONTROLS (VIBE, TIMER, TASKS, GAMING LOG)
+    --------------------------------------------------------- */
+    const vibes = [
+      { icon: '🌿', text: 'Emerald Flow' },
+      { icon: '📚', text: 'Student Focus' },
+      { icon: '✏️', text: 'Anime Sketching' },
+      { icon: '🎮', text: 'Gaming Mode' }
+    ];
+    let vibeIdx = 0;
+
+    function cycleVibe() {
+      vibeIdx = (vibeIdx + 1) % vibes.length;
+      document.getElementById('vibe-icon').textContent = vibes[vibeIdx].icon;
+      document.getElementById('vibe-label').textContent = vibes[vibeIdx].text;
+    }
+
+    const TOTAL_FOCUS_SECONDS = 25 * 60;
+    const RING_CIRCUMFERENCE = 2 * Math.PI * 34; // ~213.63
+    let secRemaining = TOTAL_FOCUS_SECONDS;
+    let timerId = null;
+
+    function drawTimer() {
+      const m = String(Math.floor(secRemaining / 60)).padStart(2, '0');
+      const s = String(secRemaining % 60).padStart(2, '0');
+      document.getElementById('timer-readout').textContent = `${m}:${s}`;
+
+      const ratio = secRemaining / TOTAL_FOCUS_SECONDS;
+      const pct = Math.round(ratio * 100);
+      const ring = document.getElementById('timer-ring');
+      const bar = document.getElementById('timer-bar');
+      const pctText = document.getElementById('timer-percent-text');
+      const progLabel = document.getElementById('timer-progress-label');
+
+      if (ring) {
+        ring.style.strokeDashoffset = (RING_CIRCUMFERENCE * (1 - ratio)).toFixed(2);
+      }
+      if (bar) {
+        bar.style.width = `${pct}%`;
+      }
+      if (pctText) {
+        pctText.textContent = `${pct}%`;
+      }
+      if (progLabel) {
+        progLabel.textContent = `${pct}% focus remaining`;
+      }
+    }
+
+    function toggleTimer() {
+      const btn = document.getElementById('timer-start-btn');
+      const state = document.getElementById('timer-state');
+      if (timerId) {
+        clearInterval(timerId);
+        timerId = null;
+        btn.textContent = 'Resume Focus';
+        state.textContent = 'Paused';
+      } else {
+        btn.textContent = 'Pause';
+        state.textContent = 'Running';
+        timerId = setInterval(() => {
+          if (secRemaining > 0) {
+            secRemaining--;
+            drawTimer();
+          } else {
+            clearInterval(timerId);
+            timerId = null;
+            btn.textContent = 'Start Focus';
+            state.textContent = 'Done';
+            pulseParticles();
+          }
+        }, 1000);
+      }
+    }
+
+    function resetTimer() {
+      clearInterval(timerId);
+      timerId = null;
+      secRemaining = TOTAL_FOCUS_SECONDS;
+      drawTimer();
+      document.getElementById('timer-start-btn').textContent = 'Start Focus';
+      document.getElementById('timer-state').textContent = 'Ready';
+    }
+    drawTimer();
+
+    // Study Task Checklist
+    let studyTasks = [
+      { id: 1, text: 'Review lecture notes & summary', done: true },
+      { id: 2, text: 'Practice anime head & eye proportions', done: false },
+      { id: 3, text: 'Complete daily study revision', done: false }
+    ];
+
+    function renderStudyTasks() {
+      const listEl = document.getElementById('study-task-list');
+      const badgeEl = document.getElementById('task-counter-badge');
+      const statCounterEl = document.getElementById('stat-tasks-counter');
+      if (!listEl) return;
+
+      const doneCount = studyTasks.filter((t) => t.done).length;
+      if (badgeEl) badgeEl.textContent = `${doneCount} / ${studyTasks.length} done`;
+      if (statCounterEl) statCounterEl.textContent = `${doneCount}/${studyTasks.length} Tasks Done`;
+
+      listEl.innerHTML = studyTasks.map((task) => `
+        <li class="flex items-center justify-between gap-2 px-3 py-2 rounded-2xl bg-emerald-950/65 border border-emerald-300/15 text-xs">
+          <button onclick="toggleStudyTask(${task.id})" class="flex items-center gap-2.5 text-left flex-1 min-w-0">
+            <span class="w-4 h-4 rounded-md border flex items-center justify-center shrink-0 transition ${task.done ? 'bg-emerald-400 border-emerald-400 text-emerald-950' : 'border-emerald-300/50 text-transparent'}">
+              ✓
+            </span>
+            <span class="truncate ${task.done ? 'line-through text-emerald-200/50' : 'text-emerald-50 font-medium'}">${escapeHtml(task.text)}</span>
+          </button>
+          <button onclick="deleteStudyTask(${task.id})" title="Delete task" class="text-emerald-200/50 hover:text-emerald-200 px-1.5 py-0.5 rounded transition">
+            ✕
+          </button>
+        </li>
+      `).join('');
+    }
+
+    function addStudyTask() {
+      const input = document.getElementById('task-input');
+      if (!input) return;
+      const val = input.value.trim();
+      if (!val) return;
+      studyTasks.unshift({ id: Date.now(), text: val, done: false });
+      input.value = '';
+      renderStudyTasks();
+    }
+
+    function toggleStudyTask(id) {
+      studyTasks = studyTasks.map((t) => (t.id === id ? { ...t, done: !t.done } : t));
+      renderStudyTasks();
+    }
+
+    function deleteStudyTask(id) {
+      studyTasks = studyTasks.filter((t) => t.id !== id);
+      renderStudyTasks();
+    }
+
+    // Gaming Mood & Session Logger
+    const moods = ['Ready to Play', 'In Ranked Match', 'Exploring RPGs', 'Chilling'];
+    let moodIdx = 0;
+
+    function cycleGameMood() {
+      moodIdx = (moodIdx + 1) % moods.length;
+      document.getElementById('game-mood-text').innerHTML =
+        `<span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span> ${moods[moodIdx]}`;
+    }
+
+    let gameSessions = [
+      { id: 1, genre: 'Action RPG', vibe: 'Hyped ⚡', note: 'Cleared boss stage smoothly' }
+    ];
+
+    function renderGameSessions() {
+      const listEl = document.getElementById('game-session-list');
+      const badgeEl = document.getElementById('session-count-badge');
+      const statLogsEl = document.getElementById('stat-logs-counter');
+      if (!listEl) return;
+
+      if (badgeEl) badgeEl.textContent = `${gameSessions.length} logged`;
+      if (statLogsEl) statLogsEl.textContent = `${gameSessions.length} ${gameSessions.length === 1 ? 'Session' : 'Sessions'}`;
+
+      listEl.innerHTML = gameSessions.map((item) => `
+        <div class="px-3 py-2 rounded-2xl bg-emerald-950/65 border border-emerald-300/15 flex items-center justify-between gap-2 text-xs">
+          <div class="min-w-0">
+            <div class="font-bold text-emerald-200 truncate">${escapeHtml(item.genre)} • <span class="text-teal-300">${escapeHtml(item.vibe)}</span></div>
+            <div class="text-emerald-50/80 truncate">${escapeHtml(item.note)}</div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function addGameSession() {
+      const genreEl = document.getElementById('game-genre-select');
+      const vibeEl = document.getElementById('game-vibe-select');
+      const noteEl = document.getElementById('game-note-input');
+      if (!genreEl || !vibeEl || !noteEl) return;
+
+      const noteText = noteEl.value.trim() || 'Enjoyed a quick session';
+      gameSessions.unshift({
+        id: Date.now(),
+        genre: genreEl.value,
+        vibe: vibeEl.value,
+        note: noteText
+      });
+      noteEl.value = '';
+      renderGameSessions();
+    }
+
+    function syncOverviewStats() {
+      renderStudyTasks();
+      renderGameSessions();
+      const strokeStat = document.getElementById('stat-strokes-counter');
+      if (strokeStat) {
+        strokeStat.textContent = `${strokeCount} ${strokeCount === 1 ? 'Stroke Drawn' : 'Strokes Drawn'}`;
+      }
+    }
+
+    function escapeHtml(str) {
+      return str
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    renderStudyTasks();
+    renderGameSessions();
+<!-- ... existing code ... -->
+    /* ---------------------------------------------------------
+       4. UPGRADED ANIME SKETCHPAD (COLORS, SIZES, ERASER, UNDO, PNG)
+    --------------------------------------------------------- */
+    const padCanvas = document.getElementById('pad-canvas');
+    const padCtx = padCanvas.getContext('2d');
+    const padPlaceholder = document.getElementById('pad-placeholder');
+    const sketchFeedback = document.getElementById('sketch-feedback');
+    let isDrawingPad = false;
+    let penColor = '#4ade80';
+    let brushSize = 4;
+    let isEraser = false;
+    let strokeCount = 0;
+    let undoStack = [];
+
+    function saveUndoSnapshot() {
+      if (padCanvas.width === 0 || padCanvas.height === 0) return;
+      undoStack.push(padCtx.getImageData(0, 0, padCanvas.width, padCanvas.height));
+      if (undoStack.length > 20) {
+        undoStack.shift();
+      }
+    }
+
+    function resizePad(preserve = true) {
+      const rect = padCanvas.parentElement.getBoundingClientRect();
+      if (rect.width <= 0 || rect.height <= 0) return;
+      const w = Math.floor(rect.width);
+      const h = Math.floor(rect.height);
+
+      let prev = null;
+      if (preserve && padCanvas.width > 0 && padCanvas.height > 0) {
+        prev = document.createElement('canvas');
+        prev.width = padCanvas.width;
+        prev.height = padCanvas.height;
+        prev.getContext('2d').drawImage(padCanvas, 0, 0);
+      }
+
+      padCanvas.width = w;
+      padCanvas.height = h;
+      padCtx.lineCap = 'round';
+      padCtx.lineJoin = 'round';
+
+      if (prev) {
+        padCtx.drawImage(prev, 0, 0, w, h);
+      }
+    }
+
+    function setPenColor(color, btnEl) {
+      penColor = color;
+      isEraser = false;
+      updateEraserButton();
+      document.querySelectorAll('.swatch-btn').forEach((b) => {
+        b.classList.remove('ring-2', 'ring-white', 'scale-110');
+        b.classList.add('border', 'border-white/60');
+      });
+      if (btnEl) {
+        btnEl.classList.remove('border', 'border-white/60');
+        btnEl.classList.add('ring-2', 'ring-white', 'scale-110');
+      }
+    }
+
+    function setBrushSize(size, btnEl) {
+      brushSize = size;
+      document.querySelectorAll('.size-btn').forEach((b) => {
+        b.className = 'size-btn px-2.5 py-1 rounded-lg text-[11px] font-bold text-emerald-200 hover:text-white transition';
+      });
+      if (btnEl) {
+        btnEl.className = 'size-btn px-2.5 py-1 rounded-lg text-[11px] font-extrabold bg-emerald-400 text-emerald-950 transition';
+      }
+    }
+
+    function updateEraserButton() {
+      const erBtn = document.getElementById('eraser-btn');
+      if (!erBtn) return;
+      if (isEraser) {
+        erBtn.className = 'px-3 py-1.5 rounded-xl bg-emerald-400 text-emerald-950 text-xs font-extrabold flex items-center gap-1 transition active:scale-95';
+      } else {
+        erBtn.className = 'px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-xs font-bold text-emerald-100 flex items-center gap-1 transition active:scale-95';
+      }
+    }
+
+    function toggleEraser() {
+      isEraser = !isEraser;
+      updateEraserButton();
+    }
+
+    function undoSketch() {
+      if (undoStack.length === 0) return;
+      const last = undoStack.pop();
+      padCtx.putImageData(last, 0, 0);
+      if (sketchFeedback) {
+        sketchFeedback.textContent = 'Undid last stroke.';
+      }
+    }
+
+    function clearPad() {
+      if (padCanvas.width > 0 && padCanvas.height > 0) {
+        saveUndoSnapshot();
+        padCtx.clearRect(0, 0, padCanvas.width, padCanvas.height);
+      }
+      if (padPlaceholder) padPlaceholder.style.opacity = '1';
+      if (sketchFeedback) sketchFeedback.textContent = 'Sketchpad cleared.';
+    }
+
+    function saveSketchPNG() {
+      if (padCanvas.width === 0 || padCanvas.height === 0) return;
+      const exportCanvas = document.createElement('canvas');
+      exportCanvas.width = padCanvas.width;
+      exportCanvas.height = padCanvas.height;
+      const eCtx = exportCanvas.getContext('2d');
+      eCtx.fillStyle = '#041f11';
+      eCtx.fillRect(0, 0, exportCanvas.width, exportCanvas.height);
+      eCtx.drawImage(padCanvas, 0, 0);
+
+      const link = document.createElement('a');
+      link.download = 'yeamin-opu-anime-sketch.png';
+      link.href = exportCanvas.toDataURL('image/png');
+      link.click();
+
+      if (sketchFeedback) {
+        sketchFeedback.textContent = 'Saved yeamin-opu-anime-sketch.png!';
+      }
+    }
+
+    function padCoords(e) {
+      const rect = padCanvas.getBoundingClientRect();
+      const cx = e.touches ? e.touches[0].clientX : e.clientX;
+      const cy = e.touches ? e.touches[0].clientY : e.clientY;
+      return { x: cx - rect.left, y: cy - rect.top };
+    }
+
+    function startPad(e) {
+      if (padCanvas.width === 0 || padCanvas.height === 0) {
+        resizePad(false);
+      }
+      saveUndoSnapshot();
+      isDrawingPad = true;
+      strokeCount++;
+      syncOverviewStats();
+      if (padPlaceholder) padPlaceholder.style.opacity = '0';
+      if (sketchFeedback) sketchFeedback.textContent = '';
+
+      const pt = padCoords(e);
+      padCtx.beginPath();
+      padCtx.moveTo(pt.x, pt.y);
+    }
+
+    function movePad(e) {
+      if (!isDrawingPad) return;
+      e.preventDefault();
+      const pt = padCoords(e);
+
+      if (isEraser) {
+        padCtx.globalCompositeOperation = 'destination-out';
+        padCtx.lineWidth = brushSize * 3;
+        padCtx.shadowBlur = 0;
+        padCtx.strokeStyle = 'rgba(0,0,0,1)';
+      } else {
+        padCtx.globalCompositeOperation = 'source-over';
+        padCtx.lineWidth = brushSize;
+        padCtx.strokeStyle = penColor;
+        padCtx.shadowColor = penColor;
+        padCtx.shadowBlur = 5;
+      }
+
+      padCtx.lineTo(pt.x, pt.y);
+      padCtx.stroke();
+      padCtx.beginPath();
+      padCtx.moveTo(pt.x, pt.y);
+    }
+
+    function endPad() {
+      if (!isDrawingPad) return;
+      isDrawingPad = false;
+      padCtx.globalCompositeOperation = 'source-over';
+      padCtx.shadowBlur = 0;
+    }
+
+    padCanvas.addEventListener('mousedown', startPad);
+    padCanvas.addEventListener('mousemove', movePad);
+    window.addEventListener('mouseup', endPad);
+
+    padCanvas.addEventListener('touchstart', startPad, { passive: false });
+    padCanvas.addEventListener('touchmove', movePad, { passive: false });
+    window.addEventListener('touchend', endPad);
+  </script>
+</body>
+</html>
